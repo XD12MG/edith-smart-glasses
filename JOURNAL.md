@@ -5,3 +5,7 @@
 - Selected the **Seeed Studio XIAO ESP32-C3** (compact 21x17.5mm footprint with built-in Wi-Fi, BLE, and onboard LiPo charging) paired with a **0.49" 64x32 I2C OLED** and a **3.7V 150mAh protected LiPo cell**.
 - Planned the 45-degree clear acrylic/polycarbonate optical reflector layout to bounce mirrored OLED text into the user's line of sight without blocking normal vision.
 - Set up the public GitHub repository (`XD12MG/edith-smart-glasses`) to document schematics, firmware, and 3D enclosure files.
+## Dec 11, 2026 — Circuit Wiring & Wokwi OLED Simulation (1.5 hrs)
+- Built and tested the ESP32-C3 + SSD1306 I2C OLED circuit in Wokwi (`GPIO6` for SDA, `GPIO7` for SCL, `3V3`, and `GND`).
+- Configured `Adafruit_GFX` and `Adafruit_SSD1306` libraries and verified boot-up HUD text rendering (`E.D.I.T.H. HUD ONLINE`).
+- Saved public simulation link: https://wokwi.com/projects/483084347464777729
