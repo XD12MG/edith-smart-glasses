@@ -1,0 +1,7 @@
+Part Name,Quantity,Unit Price (INR),Total (INR),Purpose,Example Indian Supplier
+Seeed Studio XIAO ESP32-C3,1,495,495,Main Wi-Fi/BLE microcontroller with built-in LiPo charger,Robu.in / DigiKey India
+0.49 inch I2C OLED Display (64x32 SSD1315),1,250,250,Micro-display for mirrored HUD text,REES52 / Geekobot
+3.7V 150mAh LiPo Battery (with Protection PCB),1,125,125,Rechargeable wearable power source,Probots India
+2-Pin Slide Switch (SPDT Micro),1,20,20,Hardware power cutoff for safe storage,Local / Robu.in
+30AWG Silicone Wire & Heat-Shrink Tubing,1,80,80,Flexible wiring between arm module and OLED,Robu.in
+Clear Acrylic / Polycarbonate Sheet (1.5mm),1,50,50,Cut into 15x15mm 45-degree optical reflector,Local hardware / stationery
