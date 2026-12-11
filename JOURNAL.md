@@ -9,3 +9,7 @@
 - Built and tested the ESP32-C3 + SSD1306 I2C OLED circuit in Wokwi (`GPIO6` for SDA, `GPIO7` for SCL, `3V3`, and `GND`).
 - Configured `Adafruit_GFX` and `Adafruit_SSD1306` libraries and verified boot-up HUD text rendering (`E.D.I.T.H. HUD ONLINE`).
 - Saved public simulation link: https://wokwi.com/projects/483084347464777729
+## Dec 11, 2026 — 45° Optical Text Mirroring & Wi-Fi Web HUD (1 hr)
+- Added SSD1306 hardware segment remap (`0xA0`) so displayed text flips horizontally and reads right-side-up when bounced off a 45-degree acrylic reflector.
+- Built a soft-AP Wi-Fi network (`EDITH-HUD`) and local web server (`192.168.4.1`) allowing study notes to be typed on a phone and beamed live to the glasses.
+- Verified mirrored rendering and active Wi-Fi AP in Wokwi simulation.
