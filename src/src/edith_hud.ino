@@ -1,4 +1,6 @@
 #include <Wire.h>
+#include <WiFi.h>
+#include <WebServer.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
 
@@ -9,6 +11,41 @@
 #define SCL_PIN 7
 
 Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
+WebServer server(80);
+
+String currentNote = "Ready for study notes.\nConnect to Wi-Fi:\nEDITH-HUD";
+
+void renderHUD(String text) {
+  display.clearDisplay();
+  display.setTextSize(1);
+  display.setTextColor(SSD1306_WHITE);
+  display.setCursor(0, 0);
+  display.println("E.D.I.T.H. HUD [45]");
+  display.println("---------------------");
+  display.println(text);
+  display.display();
+}
+
+void handleRoot() {
+  String html = "<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'>"
+                "<style>body{font-family:sans-serif;background:#111;color:#0ff;padding:20px;}"
+                "textarea{width:100%;height:120px;font-size:16px;background:#222;color:#fff;border:1px solid #0ff;padding:10px;}"
+                "button{margin-top:10px;padding:12px 20px;font-size:16px;background:#0ff;color:#000;border:none;font-weight:bold;width:100%;}</style></head>"
+                "<body><h2>E.D.I.T.H. HUD Control</h2>"
+                "<form action='/send' method='POST'>"
+                "<textarea name='note' placeholder='Type formula or note (max ~80 chars)...'>" + currentNote + "</textarea>"
+                "<button type='submit'>BEAM TO GLASSES</button></form></body></html>";
+  server.send(200, "text/html", html);
+}
+
+void handleSend() {
+  if (server.hasArg("note")) {
+    currentNote = server.arg("note");
+    renderHUD(currentNote);
+  }
+  server.sendHeader("Location", "/");
+  server.send(303);
+}
 
 void setup() {
   Serial.begin(115200);
@@ -19,17 +56,18 @@ void setup() {
     for (;;);
   }
 
-  display.clearDisplay();
-  display.setTextSize(1);
-  display.setTextColor(SSD1306_WHITE);
-  display.setCursor(0, 0);
-  display.println("E.D.I.T.H. HUD ONLINE");
-  display.println("---------------------");
-  display.println("Mode: Study Notes");
-  display.println("Battery: Ready");
-  display.display();
+  // Flip horizontally (Segment Remap 0xA0) for 45-degree optical reflector
+  display.ssd1306_command(0xA0);
+
+  WiFi.softAP("EDITH-HUD", "12345678");
+  server.on("/", handleRoot);
+  server.on("/send", HTTP_POST, handleSend);
+  server.begin();
+
+  renderHUD(currentNote);
 }
 
 void loop() {
-  delay(1000);
+  server.handleClient();
+  delay(5);
 }
