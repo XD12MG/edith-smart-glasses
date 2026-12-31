@@ -1,0 +1,11 @@
+XIAO ESP32-C3 GPIO6 (SDA) → 0.49" I2C OLED SDA
+
+XIAO ESP32-C3 GPIO7 (SCL) → 0.49" I2C OLED SCL
+
+XIAO ESP32-C3 3V3 → 0.49" I2C OLED VCC
+
+XIAO ESP32-C3 GND → 0.49" I2C OLED GND
+
+3.7V LiPo Battery + → Power Switch → XIAO ESP32-C3 BAT+ (or 5V/charge pad per your board)
+
+3.7V LiPo Battery - → XIAO ESP32-C3 GND
