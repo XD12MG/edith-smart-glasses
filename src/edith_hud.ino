@@ -1,3 +1,14 @@
+/*
+ * E.D.I.T.H. AR Study Smart Glasses - HUD Firmware
+ * Board: Seeed Studio XIAO ESP32-C3
+ * Display: 0.49" I2C OLED (SSD1306)
+ *
+ * Pinout:
+ *   OLED SDA  -> XIAO GPIO6
+ *   OLED SCL  -> XIAO GPIO7
+ *   OLED VCC  -> XIAO 3V3
+ *   OLED GND  -> XIAO GND
+ */                           
 #include <Wire.h>
 #include <WiFi.h>
 #include <WebServer.h>
